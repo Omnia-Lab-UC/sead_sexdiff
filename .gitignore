@@ -208,6 +208,13 @@ __marimo__/
 # Results and Data folders
 results/
 data/
+
+# R session files (renv.lock, .Rprofile and renv/activate.R stay tracked)
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
 # direnv / nix
 .direnv/
 
