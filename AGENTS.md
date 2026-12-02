@@ -3,6 +3,21 @@
 Guidance for AI coding agents working in this repository. This file is the single
 source of truth; tool-specific files (e.g. `CLAUDE.md`) only reference it.
 
+## Student directories
+
+- Top-level student directories are self-contained R projects with their own
+  `README.md` and `AGENTS.md`. Current: `stains_composition/` (Emilia Magni).
+- This file's package conventions don't apply inside them (the `src/` layout
+  and "all logic in `data.py`", uv, R packages from Nix, OpenSpec, report and
+  figure freezing). They use renv, and their own `AGENTS.md` governs.
+- What does apply: inputs are located through `SEAD_DATA_ROOT` (default
+  `data/` in the working directory); `data/` and `results/` are never
+  committed; open data only.
+- They don't import from or write to the package's `src/`, `scripts/`,
+  `reports/` or root `results/`, and the package never reads from them.
+- Students work on one branch per milestone and merge their own PRs; the
+  analysis freeze is tagged. Branch and tag names start with the directory name.
+
 ## Project
 
 Python package + CLI (`sead-sexdiff`) for sex-difference analyses on the public
