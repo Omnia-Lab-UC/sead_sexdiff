@@ -6,15 +6,28 @@ source of truth; tool-specific files (e.g. `CLAUDE.md`) only reference it.
 ## Student directories
 
 - Top-level student directories are self-contained R projects with their own
-  `README.md` and `AGENTS.md`. Current: `stains_composition/` (Emilia Magni).
+  `README.md` and `AGENTS.md`. Current: `stains_composition/` (Emilia Magni),
+  `x_escape_genes/` (Nicolás Errázuriz).
 - This file's package conventions don't apply inside them (the `src/` layout
   and "all logic in `data.py`", uv, R packages from Nix, OpenSpec, report and
   figure freezing). They use renv, and their own `AGENTS.md` governs.
 - What does apply: inputs are located through `SEAD_DATA_ROOT` (default
   `data/` in the working directory); `data/` and `results/` are never
-  committed; open data only.
+  committed; open data only. S3 files go under the data root at their key
+  paths, as in the package. Files downloaded from the SEA-AD data page
+  (brain-map.org) instead of the bucket, such as the quantitative
+  neuropathology and donor metadata spreadsheets, go under
+  `<data root>/brain-map/` with their original file names. Then two students
+  reading the same file use the same path.
 - They don't import from or write to the package's `src/`, `scripts/`,
-  `reports/` or root `results/`, and the package never reads from them.
+  `reports/` or root `results/`, and the package never reads from them. They
+  don't read from or write to each other either: choices shared between
+  students (e.g. which rows a donor table has) are agreed in their analysis
+  plans, and each builds its own files.
+- Each student directory has its own `.envrc` (an empty one is fine). direnv
+  loads only the nearest `.envrc`, so the root `use flake`, whose Nix shell
+  ships R and Bioconductor packages, is not loaded inside the directory,
+  where renv's R is used.
 - Students work on one branch per milestone and merge their own PRs; the
   analysis freeze is tagged. Branch and tag names start with the directory name.
 

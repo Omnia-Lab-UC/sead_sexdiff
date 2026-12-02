@@ -17,6 +17,7 @@ Project layout:
 │       ├── figures.py       # `figures`: the registered case-study figures (plotting)
 │       └── stage_de_limma.R   # R side of `stage-de-limma` (limma-voom), run with Rscript
 ├── stains_composition/  # student directory: self-contained R project (renv), see AGENTS.md
+├── x_escape_genes/      # student directory: self-contained R project (renv), see AGENTS.md
 ├── pyproject.toml   # project configuration (uv/pip compatible)
 ├── LICENSE
 └── README.md
